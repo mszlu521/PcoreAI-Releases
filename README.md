@@ -153,7 +153,11 @@ PcoreAI 面向个人使用时保持轻量，同时为需要追溯的工作保留
 
 安装后会创建开始菜单和桌面入口，后续运行更高版本安装包可以直接升级。
 
-当前已构建版本：**PcoreAI 1.0.2（Windows x64）**。可下载版本及更新说明以 Releases 页面为准。
+当前正式版本：[**PcoreAI 1.3.0**](https://github.com/mszlu521/PcoreAI-Releases/releases/tag/v1.3.0)，提供 Windows x64、macOS Intel x64 和 Apple Silicon arm64。GitHub 发布页包含文件大小与 SHA-512 校验值；国内镜像可能稍晚同步，请核对文件版本。
+
+### macOS
+
+Intel 机型选择 `PcoreAI-1.3.0-mac-x64.dmg`，Apple M 系列选择 `PcoreAI-1.3.0-mac-arm64.dmg`，打开 DMG 后将 PcoreAI 拖入 Applications。也提供 ZIP 包。macOS 使用 ad hoc 签名且未做 Apple 公证，首次打开可能需要在系统隐私与安全设置中允许。
 
 ### 第一次启动
 
