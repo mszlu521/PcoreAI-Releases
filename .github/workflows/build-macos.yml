@@ -7,6 +7,15 @@ on:
         description: Immutable commit SHA from the private PcoreAI repository
         required: true
         type: string
+      architecture:
+        description: Architecture to build (reuse successful architectures on a retry)
+        required: true
+        type: choice
+        default: all
+        options:
+          - all
+          - x64
+          - arm64
       publish:
         description: Attach verified macOS installers to the existing version release
         required: true
@@ -27,11 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: macos-15-intel
-            arch: x64
-          - runner: macos-15
-            arch: arm64
+        include: ${{ fromJSON(inputs.architecture == 'x64' && '[{"runner":"macos-15-intel","arch":"x64"}]' || inputs.architecture == 'arm64' && '[{"runner":"macos-15","arch":"arm64"}]' || '[{"runner":"macos-15-intel","arch":"x64"},{"runner":"macos-15","arch":"arm64"}]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     env:
@@ -147,7 +152,7 @@ jobs:
   publish:
     name: Publish verified macOS installers
     needs: build
-    if: inputs.publish && github.actor == github.repository_owner
+    if: inputs.publish && inputs.architecture == 'all' && github.actor == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
