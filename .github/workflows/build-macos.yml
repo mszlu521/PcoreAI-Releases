@@ -107,7 +107,7 @@ jobs:
           PCOREAI_SMOKE_FIXTURE: file-explorer-layout
         shell: bash
         run: |
-          node tests/electron-smoke.cjs > "$RUNNER_TEMP/pcoreai-files.log" 2>&1 || { echo 'File preview verification failed; encrypted diagnostics will be saved.'; exit 1; }
+          node tests/electron-smoke.cjs > "$RUNNER_TEMP/pcoreai-files.log" 2>&1 || { echo 'File preview verification failed; encrypted diagnostics will be saved.'; echo 'Sanitized file smoke failure:'; grep -A 24 '^not ok ' "$RUNNER_TEMP/pcoreai-files.log" | tail -n 100 | sed -E 's#/Users/runner/work/[^ ]*#/private-source#g; s/\x1b\[[0-9;]*m//g' || true; exit 1; }
           echo 'File explorer collapse, preview and draft preservation verified.'
       - name: Verify artifact history and batch review
         working-directory: private-source
