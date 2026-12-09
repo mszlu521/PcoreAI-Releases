@@ -85,7 +85,7 @@ jobs:
         working-directory: private-source
         shell: bash
         run: |
-          npm test > "$RUNNER_TEMP/pcoreai-tests.log" 2>&1 || { echo 'Unit tests failed; encrypted diagnostics will be saved.'; echo 'Sanitized test failure summary:'; grep -E 'not ok|✖|AssertionError|Error:|failed|fail' "$RUNNER_TEMP/pcoreai-tests.log" | tail -n 30 | sed -E 's#/Users/runner/work/[^ ]*#/private-source#g; s/\x1b\[[0-9;]*m//g' || true; exit 1; }
+          npm test > "$RUNNER_TEMP/pcoreai-tests.log" 2>&1 || { echo 'Unit tests failed; encrypted diagnostics will be saved.'; echo 'Sanitized test failure summary:'; grep -A 24 '^not ok ' "$RUNNER_TEMP/pcoreai-tests.log" | tail -n 100 | sed -E 's#/Users/runner/work/[^ ]*#/private-source#g; s/\x1b\[[0-9;]*m//g' || true; exit 1; }
           echo 'Unit tests passed.'
       - name: Build locally signed macOS DMG and ZIP without paid credentials
         working-directory: private-source
