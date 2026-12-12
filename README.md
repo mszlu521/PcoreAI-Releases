@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://pcore.ai">官网</a> ·
+  <a href="docs/guide/README.md">使用手册</a> ·
   <a href="https://h01bmlq5jz.feishu.cn/file/R2Libsp0Co8ye2xL6bJcsVEBnff">国内下载（飞书）</a> ·
   <a href="https://github.com/mszlu521/PcoreAI-Releases/releases">GitHub 下载</a> ·
   <a href="https://pcore.ai">模型服务</a>
